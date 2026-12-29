@@ -31,14 +31,20 @@ jobs:
         run: |
           git diff --quiet hashpath/ && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Commit and push
+      - name: Open a pull request in the website repo
         if: steps.diff.outputs.changed == 'true'
         working-directory: website
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_PAT }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b sync/hashpath
           git add hashpath/app.html hashpath/sw.js
           git commit -m "sync: update hashpath from hashpath repo
 
           Triggered by ${{ github.event.head_commit.url }}"
-          git push
+          git push --force origin sync/hashpath
+          if [ -z "$(gh pr list --head sync/hashpath --json number --jq '.[].number')" ]; then
+            gh pr create --head sync/hashpath --title "Update HashPath" --body "Copied from the hashpath repo. Merging this puts it live."
+          fi
