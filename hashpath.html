@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; manifest-src blob:; worker-src 'self'; connect-src https://api.coingecko.com https://api.coinbase.com https://mempool.space; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HashPath — Bitcoin Mining Profitability</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%230e0c08'/><text x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23f7931a'>H</text></svg>">
@@ -192,6 +193,9 @@
   .field-label{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center;gap:6px;min-height:18px;line-height:1.2}
   .field-label .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green-dim);box-shadow:0 0 8px var(--green-glow)}
   .field-label .live-dot.stale{background:var(--text-dim);box-shadow:none}
+  .manual-note{font-family:var(--mono);font-size:12px;color:var(--gold)}
+  .manual-note.hidden{display:none}
+  .manual-note button{color:var(--accent);cursor:pointer;border:none;background:none;font:inherit;padding:4px 0 4px 8px;text-decoration:underline}
   .field-input{background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 10px;outline:none;transition:border-color .15s;width:100%;height:34px}
   .field-input:focus{border-color:var(--accent-dim)}
   .field-input:disabled{opacity:.45;cursor:not-allowed}
@@ -815,18 +819,21 @@
             <div class="field-suffix" data-suffix="USD">
               <input type="number" class="field-input" id="btc-price" min="0" step="100">
             </div>
+            <div class="manual-note hidden" data-live-flag="_priceFromLive">manual <button type="button">Use live value</button></div>
           </div>
           <div class="field-group">
             <label class="field-label">Network difficulty <span class="live-dot" id="dot-diff"></span></label>
             <div class="field-suffix" data-suffix="T">
               <input type="number" class="field-input" id="difficulty" min="0" step="0.01">
             </div>
+            <div class="manual-note hidden" data-live-flag="_diffFromLive">manual <button type="button">Use live value</button></div>
           </div>
           <div class="field-group full">
             <label class="field-label">Next adjustment <span class="live-dot" id="dot-adj"></span></label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="next-adj" step="0.01" value="0">
             </div>
+            <div class="manual-note hidden" data-live-flag="_adjFromLive">manual <button type="button">Use live value</button></div>
           </div>
         </div>
       </div>
@@ -1096,9 +1103,14 @@ const NEXT_HALVING_BLOCK = 1050000;
 const POST_HALVING_REWARD = 1.5625;
 const FALLBACK_HALVING_DATE = new Date('2028-04-19T00:00:00Z');
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const CHANGELOG_SEEN_KEY = 'hashpath-changelog-seen';
 const CHANGELOG = [
+  { version: '1.0.2', items: [
+    'Price, difficulty and next adjustment now say "manual" when they are not live, with a button to go back to the live value',
+    'The installed app now opens without an internet connection',
+    'Importing a file is more robust, and live values are updated right after an import'
+  ]},
   { version: '1.0.1', items: [
     'Fonts and charts are now built into the app, so opening it no longer contacts Google Fonts or an outside server. Everything looks and works the same'
   ]},
@@ -1260,6 +1272,24 @@ function clearDirty() {
   if (dot) dot.classList.remove('visible');
 }
 
+// Names hold text people type. The page escapes these when it shows them.
+// Everything else is an id, number or fixed choice and needs no markup characters.
+// Add new free text fields to TEXT_FIELDS, or quotes and & disappear from them on the
+// next load. Add new number fields to NUMBER_FIELDS.
+const TEXT_FIELDS = new Set(['name']);
+const NUMBER_FIELDS = new Set(['units','cost','hashrate','watts','amount','otherCapex','elecRate','coloRate',
+  'uptimePct','maintenancePct','poolFeePct','poolNetworkSharePct','sharePct','btcPrice','difficultyT','blockReward',
+  'nextAdjPct','diffGrowthYrPct','priceGrowthYrPct','priceGrowthMoPct','energyInflationYrPct','horizonMonths']);
+function cleanData(v) {
+  if (typeof v === 'string') return v.replace(/[<>"'`&\\\r\n]/g, '');
+  if (Array.isArray(v)) return v.map(cleanData);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.entries(v).map(([k, val]) => [cleanData(k),
+      TEXT_FIELDS.has(k) ? String(val ?? '') : NUMBER_FIELDS.has(k) ? (Number(val) || 0) : cleanData(val)]));
+  }
+  return v;
+}
+
 // Normalize any legacy snapshot shape (no sites, has top-level power/ops) into the
 // new shape with state.sites. Returns a deep-cloned snapshot.
 function migrateSnapshot(snap) {
@@ -1313,6 +1343,7 @@ function migrateSnapshot(snap) {
 }
 
 function applySnapshotData(snap) {
+  snap = cleanData(snap);
   const m = migrateSnapshot(snap);
   state.miners = m.miners;
   state.capexItems = m.capexItems;
@@ -1462,6 +1493,19 @@ async function fetchDifficultyHistory() {
       .map(tup => ({ t: tup[0] * 1000, height: tup[1], difficulty: tup[2], adj: tup[3] }))
       .sort((a, b) => a.t - b.t);
   } catch (e) { return null; }
+}
+
+// Show "manual" next to live fields that hold a typed or loaded value
+function syncManualNotes() {
+  let manual = false;
+  $$('.manual-note').forEach(el => {
+    const isManual = state.network[el.dataset.liveFlag] === false;
+    el.classList.toggle('hidden', !isManual);
+    manual = manual || isManual;
+  });
+  const btn = $('#network-advanced-toggle');
+  btn.textContent = state.ui.networkAdvancedExpanded ? '− Hide live values'
+    : manual ? '+ Show live values (some are manual)' : '+ Show live values (auto-fetched)';
 }
 
 async function refreshLive() {
@@ -2852,8 +2896,7 @@ function syncPayoutModelUI() {
 function syncCollapsibleSections() {
   const advOpen = !!state.ui.networkAdvancedExpanded;
   $('#network-advanced').classList.toggle('collapsed', !advOpen);
-  const advBtn = $('#network-advanced-toggle');
-  if (advBtn) advBtn.textContent = advOpen ? '− Hide live values' : '+ Show live values (auto-fetched)';
+  syncManualNotes();
   const detailOpen = !!state.ui.detailExpanded;
   const detailArrow = $('#detail-arrow');
   const detailBody = $('#detail-body');
@@ -3079,6 +3122,7 @@ function handleJsonImport(file) {
       clearDirty();
       closeSettings();
       showToast('JSON imported', 'success');
+      refreshLive();
     } catch (e) {
       showToast('Import failed: ' + e.message, 'error');
     }
@@ -3244,11 +3288,13 @@ function bindInputs() {
   $('#btc-price').addEventListener('input', (e) => {
     state.network.btcPrice = parseFloat(e.target.value) || 0;
     state.network._priceFromLive = false;
+    syncManualNotes();
     markDirty(); recalcAndRender();
   });
   $('#difficulty').addEventListener('input', (e) => {
     state.network.difficultyT = parseFloat(e.target.value) || 0;
     state.network._diffFromLive = false;
+    syncManualNotes();
     markDirty(); recalcAndRender();
   });
   $('#block-reward').addEventListener('input', (e) => {
@@ -3258,7 +3304,16 @@ function bindInputs() {
   $('#next-adj').addEventListener('input', (e) => {
     state.network.nextAdjPct = parseFloat(e.target.value) || 0;
     state.network._adjFromLive = false;
+    syncManualNotes();
     markDirty(); recalcAndRender();
+  });
+  $$('.manual-note button').forEach(b => {
+    b.addEventListener('click', () => {
+      state.network[b.parentElement.dataset.liveFlag] = true;
+      syncManualNotes();
+      markDirty();
+      refreshLive();
+    });
   });
   $('#diff-growth').addEventListener('input', (e) => { state.network.diffGrowthYrPct = parseFloat(e.target.value) || 0; markDirty(); recalcAndRender(); });
   $('#price-growth').addEventListener('input', (e) => { state.network.priceGrowthYrPct = parseFloat(e.target.value) || 0; markDirty(); recalcAndRender(); });

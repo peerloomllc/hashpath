@@ -1,20 +1,13 @@
 // HashPath service worker.
-// Stale-while-revalidate for the calculator (Chart.js is embedded) so the app loads
-// instantly and works offline; live data calls (BTC price, difficulty,
-// halving countdown) are passed through to the network so they never go
-// stale silently.
+// Pages come from the network, so installed users always get the newest version.
+// Without a connection the stored copy opens instead. Live data calls (BTC price,
+// difficulty, halving countdown) are never stored.
 //
-// Bump CACHE_NAME on every release that changes hashpath.html so installed
-// users get the new version on their next visit.
+// The website serves hashpath.html as /hashpath/app, so sync-to-website.yml changes
+// the file name in PRECACHE when it publishes this file.
 
-const CACHE_NAME = 'hashpath-v2';
+const CACHE_NAME = 'hashpath-v3';
 const PRECACHE = ['./', './hashpath.html'];
-
-const NETWORK_ONLY_HOST_SUFFIXES = [
-  'coingecko.com',
-  'mempool.space',
-  'coinbase.com'
-];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -25,29 +18,23 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  // Only touch HashPath's own caches
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hashpath-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  let url;
-  try { url = new URL(event.request.url); } catch (_) { return; }
-  if (NETWORK_ONLY_HOST_SUFFIXES.some((h) => url.hostname === h || url.hostname.endsWith('.' + h))) return;
-
+  if (event.request.mode !== 'navigate') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((resp) => {
-        if (resp && resp.ok) {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-        }
-        return resp;
-      }).catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request).then((resp) => {
+      if (resp.ok) {
+        const clone = resp.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)));
+      }
+      return resp;
+    }).catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });

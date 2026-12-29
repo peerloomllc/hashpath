@@ -3,7 +3,7 @@ name: Sync to PeerLoom website
 on:
   push:
     branches: [master]
-    paths: [hashpath.html]
+    paths: [hashpath.html, sw.js]
   workflow_dispatch:
 
 jobs:
@@ -20,25 +20,10 @@ jobs:
           token: ${{ secrets.WEBSITE_PAT }}
           path: website
 
-      - name: Copy hashpath.html and generate sw.js
+      - name: Copy hashpath.html and sw.js
         run: |
           cp hashpath.html website/hashpath/app.html
-          cat > website/hashpath/sw.js << 'SWEOF'
-          const CACHE = 'hashpath-pwa-v1';
-          self.addEventListener('install', e => {
-            e.waitUntil(caches.open(CACHE).then(c => c.add(self.registration.scope)));
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', e => {
-            e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));
-            self.clients.claim();
-          });
-          self.addEventListener('fetch', e => {
-            if (e.request.mode === 'navigate') {
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            }
-          });
-          SWEOF
+          sed "s#'./hashpath.html'#'./app'#" sw.js > website/hashpath/sw.js
 
       - name: Check for changes
         id: diff
