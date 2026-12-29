@@ -86,7 +86,7 @@ Everything lives in one file (`hashpath.html`, ~3400 lines):
 | JS PWA setup | Inline manifest, service worker registration, install prompt capture |
 | qrcode-generator (kazuhikoarase, MIT) | Inlined for the Donate BTC QR |
 
-`sw.js` (~50 lines) is an optional service worker that precaches `hashpath.html` and Chart.js, then serves them stale-while-revalidate. Live API hosts are passed through so BTC price and difficulty never go stale silently.
+`sw.js` (~40 lines) is an optional service worker. Pages come from the network, and it stores a copy of the app that opens when there is no connection. Live API calls are never stored, so BTC price and difficulty never go stale silently.
 
 ## Dependencies
 
