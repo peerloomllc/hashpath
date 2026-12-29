@@ -104,4 +104,4 @@ HashPath shares its design language with two other single-HTML-file calculators:
 
 ## License
 
-Copyright PeerLoom LLC. All rights reserved.
+[MIT](LICENSE) - Copyright (c) 2026 PeerLoom LLC
