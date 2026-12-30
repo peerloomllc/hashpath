@@ -166,7 +166,7 @@ echo ""
 echo "    Relays: ${NOSTR_RELAYS[*]}"
 _confirm "Post to Nostr?"
 
-if nak event --sec "$SIGN_WITH" -k 1 -c "$NOTE_CONTENT" \
+if NOSTR_SECRET_KEY="$SIGN_WITH" nak event -k 1 -c "$NOTE_CONTENT" \
     "${NOSTR_RELAYS[@]}"; then
   echo "    Nostr announcement posted."
 else

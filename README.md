@@ -13,7 +13,7 @@ HashPath models a mixed-fleet ASIC operation and projects net profit, ROI, and b
 - Payout-model variance band: FPPS / PPS, PPLNS / TIDES, or Solo, with a 90% confidence range on net profit derived from Poisson math
 - Live BTC price (CoinGecko, Coinbase fallback), network difficulty + next-adjustment ETA (mempool.space), halving countdown
 - Cumulative profit chart, three sensitivity charts (price, difficulty growth, power cost), and a difficulty-history-vs-assumption overlay
-- Scenario save / compare with overlay chart and quick Bear / Status Quo / Bull presets
+- Scenario save / compare with overlay chart and quick Flat price / Bear / Status Quo / Bull presets
 - CSV export of the full monthly projection
 - JSON backup / restore, full state cleared on demand
 - Dark and light themes (orange-forward, Bitcoin-themed)
@@ -46,7 +46,7 @@ Edits don't auto-save. Hit the **Save** button in the bottom bar (or `Ctrl/Cmd+S
 BTC/day = (hashrate × 86400 × block_reward) / (difficulty × 2^32)
 ```
 
-Hashrate in hashes per second. The model applies your `Long-term diff growth %/yr` and `BTC price growth %/mo` monthly across the projection, drops the block reward to 1.5625 BTC at the projected halving date, and pulls the next retarget forward using the live `nextAdjustment %` from mempool.space.
+Hashrate in hashes per second. The model applies your `Long-term diff growth %/yr` and `BTC price growth %/yr` monthly across the projection, drops the block reward to 1.5625 BTC at the projected halving date, and pulls the next retarget forward using the live `nextAdjustment %` from mempool.space.
 
 ## How it works
 
@@ -59,7 +59,6 @@ All data stays on your device. The only outbound network calls are:
 | mempool.space `/api/v1/difficulty-adjustment` | Next-retarget % and ETA |
 | mempool.space `/api/blocks/tip/height` | Halving countdown |
 | mempool.space `/api/v1/mining/difficulty-adjustments` | Historical difficulty (for the assumption-overlay chart) |
-| jsdelivr.net | Chart.js bundle (cached by the service worker after first load) |
 
 Live data is fetched once on page load. Refresh the page to update.
 

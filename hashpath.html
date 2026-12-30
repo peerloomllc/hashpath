@@ -64,23 +64,26 @@
     --green:#a8d08d; --green-dim:#6a9e52; --green-glow:rgba(168,208,141,0.10);
     --red:#e07070; --red-dim:#a84f4f; --red-glow:rgba(224,112,112,0.10);
     --gold:#d4a843; --blue:#6aafcd;
-    --text:#f0e8dc; --text-muted:#8a8070; --text-dim:#5a5040;
+    --text:#f0e8dc; --text-muted:#aca18e; --text-dim:#988d7b;
     --mono:'DM Mono',monospace; --serif:'DM Serif Display',serif; --sans:'DM Sans',sans-serif;
     --radius:6px;
   }
   [data-theme="light"] {
     --bg:#faf6ef; --surface:#ffffff; --surface2:#f2ede4;
     --border:#d8d0c2; --border-light:#bdb39f;
-    --accent:#c46a00; --accent-dim:#a85700; --accent-glow:rgba(196,106,0,0.10);
+    --accent:#9c5000; --accent-dim:#8a4600; --accent-glow:rgba(156,80,0,0.07);
     --green:#3d7a22; --green-dim:#5a9e3a; --green-glow:rgba(61,122,34,0.08);
     --red:#c0392b; --red-dim:#a83226; --red-glow:rgba(192,57,43,0.08);
-    --gold:#b8860b; --blue:#2874a6;
-    --text:#1a1410; --text-muted:#6a5e4a; --text-dim:#9a8e7a;
+    --gold:#836000; --blue:#2874a6;
+    --text:#1a1410; --text-muted:#574c3a; --text-dim:#6b604c;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
   input[type=number]{-moz-appearance:textfield}
-  html{overflow-x:hidden}
+  html{overflow-x:hidden;scroll-padding:240px 0 80px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  [role="dialog"]{outline:none}
+  .section-header:focus-visible,.capex-header:focus-visible,.tab-btn:focus-visible,.swap-link:focus-visible{outline-offset:-2px}
   body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;min-height:100vh;overflow-x:hidden}
   body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(247,147,26,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(247,147,26,.022) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
 
@@ -108,7 +111,7 @@
   /* ── KPI WALL ── */
   .kpi-wall{display:grid;gap:14px;margin-bottom:24px;animation:fadeUp .4s ease backwards}
   .kpi-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:center;text-align:center;min-height:96px}
-  .kpi-tile-label{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);line-height:1.2}
+  .kpi-tile-label{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);line-height:1.2}
   .kpi-tile-value{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--text);line-height:1.1;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi-tile-value.accent{color:var(--accent)}
   .kpi-tile-value.gold{color:var(--gold)}
@@ -129,6 +132,8 @@
     .kpi-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
     .kpi-tile.primary{grid-column:span 2}
   }
+
+  .kpi-tile-sub.wrap{white-space:normal}
 
   /* ── TAB NAV ── */
   .tab-nav{position:fixed;top:130px;left:0;right:0;z-index:50;display:flex;justify-content:center;align-items:center;border-bottom:1px solid var(--border);background:var(--surface2);padding:0 32px}
@@ -196,7 +201,7 @@
   .manual-note{font-family:var(--mono);font-size:12px;color:var(--gold)}
   .manual-note.hidden{display:none}
   .manual-note button{color:var(--accent);cursor:pointer;border:none;background:none;font:inherit;padding:4px 0 4px 8px;text-decoration:underline}
-  .field-input{background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 10px;outline:none;transition:border-color .15s;width:100%;height:34px}
+  .field-input{background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 10px;transition:border-color .15s;width:100%;height:34px}
   .field-input:focus{border-color:var(--accent-dim)}
   .field-input:disabled{opacity:.45;cursor:not-allowed}
   .field-group.disabled .field-label{opacity:.55}
@@ -211,17 +216,17 @@
   .section-header.collapsible{cursor:pointer;user-select:none}
   .section-header.collapsible:hover{background:rgba(255,255,255,.04)}
   .section-name-wrap{display:flex;align-items:center;gap:8px}
-  .section-arrow{font-size:11px;color:var(--text-dim);transition:transform .2s;display:inline-block}
+  .section-arrow{font-size:12px;color:var(--text-dim);transition:transform .2s;display:inline-block}
   .section-arrow.open{transform:rotate(90deg)}
   .section-body.collapsed{display:none}
 
   /* ── HINT ICON / TOOLTIP ── */
-  .hint-icon{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:10px;cursor:help;position:relative;flex:none;line-height:1}
+  .hint-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;background:none;border-radius:50%;border:1px solid var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:12px;cursor:help;position:relative;flex:none;line-height:1}
   .hint-icon:hover{color:var(--text-muted);border-color:var(--text-dim)}
-  .hint-icon::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:8px 12px;background:var(--surface);color:var(--text-muted);border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:12px;font-style:normal;line-height:1.4;letter-spacing:.3px;white-space:normal;width:max-content;max-width:min(240px,calc(100vw - 24px));text-align:left;z-index:200;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
-  .hint-icon:hover::after{opacity:1;visibility:visible}
+  .hint-icon::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(calc(-50% + var(--shift,0px)));padding:8px 12px;background:var(--surface);color:var(--text-muted);border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:12px;font-style:normal;line-height:1.4;letter-spacing:.3px;white-space:normal;width:max-content;max-width:min(240px,calc(100vw - 24px));text-align:left;z-index:200;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
+  .hint-icon:hover::after,.hint-icon:focus::after{opacity:1;visibility:visible}
   .hint-icon::before{content:'';position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--border);z-index:200;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
-  .hint-icon:hover::before{opacity:1;visibility:visible}
+  .hint-icon:hover::before,.hint-icon:focus::before{opacity:1;visibility:visible}
 
   /* ── ADVANCED TOGGLE (within Network & Market) ── */
   .advanced-toggle{margin-top:14px;background:none;border:1px dashed var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:6px 12px;border-radius:4px;cursor:pointer;width:100%;transition:all .15s;text-transform:uppercase}
@@ -239,7 +244,7 @@
   .site-chip{font-family:var(--mono);font-size:13px;letter-spacing:.5px;padding:6px 12px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);color:var(--text-muted);cursor:pointer;transition:all .15s}
   .site-chip:hover{color:var(--text);border-color:var(--border-light)}
   .site-chip.active{background:var(--accent-glow);color:var(--accent);border-color:var(--accent-dim)}
-  .site-chip-edit{font-family:var(--mono);font-size:13px;letter-spacing:.5px;padding:6px 12px;border:1px solid var(--accent);border-radius:4px;background:var(--surface);color:var(--text);outline:none;width:auto;min-width:6em;box-sizing:border-box;height:auto}
+  .site-chip-edit{font-family:var(--mono);font-size:13px;letter-spacing:.5px;padding:6px 12px;border:1px solid var(--accent);border-radius:4px;background:var(--surface);color:var(--text);width:auto;min-width:6em;box-sizing:border-box;height:auto}
   .site-toolbar{display:flex;gap:8px;align-items:center}
   .site-toolbar .field-input{flex:1;min-width:0}
   .add-site-btn{background:none;border:1px dashed var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:13px;letter-spacing:1px;padding:5px 12px;border-radius:4px;cursor:pointer;transition:all .15s;white-space:nowrap;height:34px}
@@ -251,7 +256,7 @@
 
   /* ── RESULTS STRIP (fixed, persistent across tabs) ── */
   .results-site-strip{position:fixed;top:174px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 24px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap}
-  .results-site-label{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim)}
+  .results-site-label{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim)}
   .results-site-chips{display:flex;flex-wrap:wrap;gap:5px}
   .results-site-chip{font-family:var(--mono);font-size:12px;letter-spacing:.5px;padding:3px 10px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text-muted);cursor:pointer;transition:all .15s}
   .results-site-chip:hover{color:var(--text);border-color:var(--border-light)}
@@ -270,18 +275,17 @@
   .miner-row:last-child{border-bottom:none}
   .miner-row:hover{background:rgba(247,147,26,.02)}
   .miner-summary{display:grid;grid-template-columns:14px 1fr auto auto auto;align-items:center;gap:10px;padding:10px 16px 10px 32px;cursor:pointer;user-select:none}
-  .miner-expand{font-size:12px;color:var(--text-dim);transition:transform .2s;text-align:center}
+  .miner-expand{background:none;border:none;padding:0;cursor:pointer;font-size:12px;color:var(--text-dim);transition:transform .2s;text-align:center}
   .miner-expand.open{transform:rotate(90deg)}
   .miner-name-line{display:flex;flex-direction:column;gap:2px;overflow:hidden}
   .miner-name{font-size:16px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .miner-meta{font-family:var(--mono);font-size:12px;color:var(--text-dim);letter-spacing:.5px}
   .miner-units{font-family:var(--mono);font-size:14px;color:var(--text-muted);text-align:right}
   .miner-cost{font-family:var(--mono);font-size:16px;color:var(--accent);font-weight:500;text-align:right;white-space:nowrap}
-  .miner-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;padding:2px 4px;border-radius:3px;opacity:0;transition:all .15s}
-  .miner-row:hover .miner-delete{opacity:1}
+  .miner-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;padding:2px 4px;border-radius:3px;transition:all .15s}
   .miner-delete:hover{color:var(--red)}
-  .miner-detail{overflow:hidden;max-height:0;transition:max-height .25s ease}
-  .miner-detail.open{max-height:none}
+  .miner-detail{overflow:hidden;max-height:0;visibility:hidden;transition:max-height .25s ease}
+  .miner-detail.open{max-height:none;visibility:inherit}
   .miner-fields{padding:4px 18px 14px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px}
   .name-row{display:flex;gap:8px;align-items:center}
   .name-row .field-input{flex:1}
@@ -295,7 +299,7 @@
   .add-miner-trigger{min-width:140px}
   .add-row-cancel{background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;padding:0 6px;border-radius:3px;transition:color .15s;flex-shrink:0}
   .add-row-cancel:hover{color:var(--red)}
-  .preset-select{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:14px;padding:7px 10px;outline:none;cursor:pointer;height:34px}
+  .preset-select{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:14px;padding:7px 10px;cursor:pointer;height:34px}
   .preset-select:focus{border-color:var(--accent-dim)}
   .add-row-btn{background:none;border:1px dashed var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:14px;letter-spacing:1px;padding:6px 14px;border-radius:4px;cursor:pointer;transition:all .15s;height:34px;flex-shrink:0}
   .add-row-btn:hover{color:var(--accent);border-color:var(--accent-dim)}
@@ -320,7 +324,7 @@
   .results-table tr.profit-divider td{border-top:2px solid var(--text-dim);padding-top:14px}
   .results-table td.net-stack{line-height:1.4;white-space:normal}
   .results-table td.net-stack .net-line{display:block}
-  .results-table td.net-stack .net-tag{font-family:var(--mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-left:6px}
+  .results-table td.net-stack .net-tag{font-family:var(--mono);font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-left:6px}
   .results-table tr.group-start td{border-top:1px solid var(--border);padding-top:12px}
   .results-table tr.group-start:first-child td{border-top:none;padding-top:9px}
   .results-table td.label .hint-icon{margin-left:6px;border-color:var(--border)}
@@ -331,7 +335,7 @@
   .fleet-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);background:var(--surface2)}
   .fleet-stat{padding:10px 8px;border-right:1px solid var(--border);text-align:center;min-width:0}
   .fleet-stat:last-child{border-right:none}
-  .fleet-stat-label{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);white-space:nowrap}
+  .fleet-stat-label{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);white-space:nowrap}
   .fleet-stat-value{font-family:var(--mono);font-size:14px;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* ── CHARTS ── */
@@ -355,7 +359,7 @@
   .quick-preset{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:1;min-width:180px}
   .quick-preset .quick-btn{font-family:var(--mono);font-size:13px;letter-spacing:1px;padding:6px 12px;border-radius:4px;border:1px solid var(--border-light);background:transparent;color:var(--text-muted);cursor:pointer;transition:all .15s;text-align:center}
   .quick-preset .quick-btn:hover{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-glow)}
-  .quick-preset-sub{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--text-dim);text-align:center}
+  .quick-preset-sub{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--text-dim);text-align:center}
 
   .scenario-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px}
   .scenario-table th,.scenario-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.03);text-align:right;color:var(--text-muted)}
@@ -364,17 +368,17 @@
   .scenario-table td.scen-name{color:var(--text)}
   .scenario-table .scen-current{background:var(--accent-glow)}
   .scenario-table .scen-current td:first-child{color:var(--accent);font-weight:500}
-  .scenario-table .scen-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;padding:0 4px;opacity:.4;transition:all .15s}
-  .scenario-table .scen-delete:hover{color:var(--red);opacity:1}
+  .scenario-table .scen-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;padding:0 4px;transition:all .15s}
+  .scenario-table .scen-delete:hover{color:var(--red)}
   .scenario-table .scen-load{background:none;border:1px solid var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:3px;cursor:pointer;transition:all .15s}
   .scenario-table .scen-load:hover{color:var(--accent);border-color:var(--accent-dim)}
 
   .scenarios-empty{padding:36px 18px;text-align:center;font-family:var(--mono);font-size:14px;color:var(--text-dim);letter-spacing:1px}
-  .scen-params{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:4px;letter-spacing:.4px;font-weight:400}
+  .scen-params{font-family:var(--mono);font-size:12px;color:var(--text-dim);margin-top:4px;letter-spacing:.4px;font-weight:400}
 
   /* ── INLINE NAME PROMPT ── */
   .name-prompt-row{display:flex;gap:8px;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--border);align-items:center}
-  .name-prompt-row input{flex:1;background:var(--surface2);border:1px solid var(--accent-dim);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 10px;outline:none}
+  .name-prompt-row input{flex:1;background:var(--surface2);border:1px solid var(--accent-dim);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 10px}
   .name-prompt-row button{font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:4px;cursor:pointer;border:none}
   .name-prompt-row .save{background:var(--accent);color:var(--bg)}
   .name-prompt-row .cancel{background:transparent;border:1px solid var(--border-light);color:var(--text-dim)}
@@ -389,14 +393,13 @@
   .capex-toggle-arrow.open{transform:rotate(90deg)}
   .capex-label{font-family:var(--mono);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted)}
   .capex-total{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:500}
-  .capex-body{overflow:hidden;max-height:0;transition:max-height .25s ease}
-  .capex-body.open{max-height:none}
+  .capex-body{overflow:hidden;max-height:0;visibility:hidden;transition:max-height .25s ease}
+  .capex-body.open{max-height:none;visibility:inherit}
   .capex-list{padding:4px 16px 4px 32px}
   .capex-row{display:grid;grid-template-columns:1fr 140px 28px;gap:8px;align-items:center;padding:5px 0}
   .capex-row .field-input{height:32px;font-size:14px}
   .capex-row .capex-amount{text-align:right}
-  .capex-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:15px;padding:2px 4px;border-radius:3px;opacity:0;transition:all .15s}
-  .capex-row:hover .capex-delete{opacity:1}
+  .capex-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:15px;padding:2px 4px;border-radius:3px;transition:all .15s}
   .capex-delete:hover{color:var(--red)}
   .capex-add-btn{display:block;margin:6px auto 12px;background:none;border:1px dashed var(--border-light);color:var(--text-dim);font-family:var(--mono);font-size:14px;letter-spacing:1px;padding:6px 14px;height:34px;min-width:140px;border-radius:4px;cursor:pointer;transition:all .15s}
   .capex-add-btn:hover{color:var(--accent);border-color:var(--accent-dim)}
@@ -415,6 +418,7 @@
   .btn-about .about-icon{display:inline-block;width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;text-align:center;line-height:13px;font-size:14px;font-style:italic;font-family:Georgia,serif;margin-right:4px}
   .btn-primary{background:var(--accent);color:var(--bg);font-weight:500}
   .btn-primary:hover{background:#fdb755}
+  [data-theme="light"] .btn-primary:hover{background:var(--accent-dim)}
   .changed-indicator{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;opacity:0;transition:opacity .3s;vertical-align:middle}
   .changed-indicator.visible{opacity:1}
 
@@ -466,13 +470,16 @@
   .whats-new-btn:hover{opacity:0.85}
 
   /* ── TOAST ── */
-  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(8px);z-index:200;background:var(--surface2);border:1px solid var(--border-light);color:var(--text);font-family:var(--mono);font-size:14px;padding:9px 16px;border-radius:5px;opacity:0;transition:all .2s;pointer-events:none}
+  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(8px);z-index:1000;background:var(--surface2);border:1px solid var(--border-light);color:var(--text);font-family:var(--mono);font-size:14px;padding:9px 16px;border-radius:5px;opacity:0;transition:all .2s;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.undo.show{pointer-events:auto}
+  .toast button{background:none;border:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;padding:2px 0 2px 12px}
   .toast.success{border-color:var(--accent-dim);color:var(--accent)}
   .toast.error{border-color:var(--red-dim);color:var(--red)}
 
   /* ── MOBILE ── */
   @media (max-width:780px){
+    html{scroll-padding:0 0 70px}
     body{font-size:16px}
     .btc-bar{position:static;font-size:12px;gap:4px 10px;padding:6px 10px}
     header{position:static;padding:18px 18px 14px;flex-direction:column;align-items:center;gap:8px;min-height:0}
@@ -483,6 +490,7 @@
     .results-site-strip{position:static}
     .view{padding:24px 14px 60px}
     .kpi-tile-value{font-size:22px}
+    .kpi-tile-sub{white-space:normal}
     .calc-grid{gap:14px}
     .miner-fields{grid-template-columns:1fr 1fr;padding-left:18px}
     .field-grid{grid-template-columns:1fr}
@@ -569,6 +577,7 @@
       <div class="kpi-tile-label" id="kpi-net-label">Net Profit (Lifetime)</div>
       <div class="kpi-tile-value" id="kpi-net">—</div>
       <div class="kpi-tile-sub" id="kpi-net-sub">—</div>
+      <div class="kpi-tile-sub wrap" id="kpi-net-assume">&nbsp;</div>
     </div>
     <div class="kpi-tile">
       <div class="kpi-tile-label">Break-even</div>
@@ -594,7 +603,7 @@
 
   <!-- DETAIL BREAKDOWN (collapsible Results table) -->
   <section class="section detail-section">
-    <div class="section-header collapsible" id="detail-header">
+    <div class="section-header collapsible" id="detail-header" role="button" tabindex="0">
       <span class="section-name-wrap">
         <span class="section-arrow" id="detail-arrow">▶</span>
         <span class="section-name">Detail breakdown</span>
@@ -616,7 +625,7 @@
 
   <!-- INPUTS (collapsible) -->
   <section class="section inputs-section">
-    <div class="section-header collapsible" id="inputs-header">
+    <div class="section-header collapsible" id="inputs-header" role="button" tabindex="0">
       <span class="section-name-wrap">
         <span class="section-arrow" id="inputs-arrow">▶</span>
         <span class="section-name">Inputs</span>
@@ -633,7 +642,7 @@
       <div class="section-body">
         <div class="field-grid">
           <div class="field-group full">
-            <label class="field-label">Your share</label>
+            <label class="field-label" for="ownership-share">Your share</label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="ownership-share" min="0" max="100" step="0.1" value="100">
             </div>
@@ -649,7 +658,7 @@
       </div>
       <div class="section-body">
         <div class="site-toolbar">
-          <input type="text" class="field-input" id="site-name-input" placeholder="New site name">
+          <input type="text" class="field-input" id="site-name-input" placeholder="New site name" aria-label="New site name">
           <button class="add-site-btn" id="add-site-btn" title="Add a new site">+ Add</button>
           <button class="site-remove-btn" id="site-remove-btn" title="Remove this site">&#10005; Remove</button>
         </div>
@@ -663,7 +672,7 @@
         <span class="section-name">CapEx</span>
       </div>
       <div class="capex-subsection miners-subsection">
-        <div class="capex-header" id="miners-header">
+        <div class="capex-header" id="miners-header" role="button" tabindex="0">
           <span class="capex-toggle-arrow" id="miners-arrow">▶</span>
           <span class="capex-label">Miners</span>
           <span class="capex-total" id="miners-subtotal">$0</span>
@@ -673,15 +682,15 @@
           <div class="add-row" id="add-miner-row">
             <button class="add-row-btn add-miner-trigger" id="add-miner-trigger">+ Add Miner</button>
             <div class="add-miner-controls">
-              <select class="preset-select" id="preset-select"></select>
+              <select class="preset-select" id="preset-select" aria-label="Miner preset"></select>
               <button class="add-row-btn" id="add-custom-btn">+ Custom</button>
-              <button class="add-row-cancel" id="cancel-add-miner" title="Cancel">&#10005;</button>
+              <button class="add-row-cancel" id="cancel-add-miner" title="Cancel" aria-label="Cancel">&#10005;</button>
             </div>
           </div>
         </div>
       </div>
       <div class="capex-subsection">
-        <div class="capex-header" id="capex-header">
+        <div class="capex-header" id="capex-header" role="button" tabindex="0">
           <span class="capex-toggle-arrow" id="capex-arrow">▶</span>
           <span class="capex-label">Other</span>
           <span class="capex-total" id="capex-subtotal">$0</span>
@@ -723,27 +732,25 @@
         </div>
         <div class="field-grid">
           <div class="field-group" id="field-elec-rate-wrap">
-            <label class="field-label">Electricity rate</label>
+            <label class="field-label" for="elec-rate">Electricity rate</label>
             <div class="field-suffix" data-suffix="$/kWh">
               <input type="number" class="field-input" id="elec-rate" min="0" step="0.001" value="0.07">
             </div>
           </div>
           <div class="field-group" id="field-colo-rate-wrap" style="display:none">
-            <label class="field-label">Hosting rate</label>
+            <label class="field-label" for="colo-rate">Hosting rate</label>
             <div class="field-suffix long" data-suffix="$/kW/mo">
               <input type="number" class="field-input" id="colo-rate" min="0" step="1" value="100">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Pool fee</label>
+            <label class="field-label" for="pool-fee">Pool fee</label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="pool-fee" min="0" max="100" step="0.1" value="1.5">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Payout model
-              <span class="hint-icon" data-tip="FPPS / PPS pays expected value of every share - pool absorbs all variance. PPLNS / TIDES (e.g. Ocean) is non-custodial - your payout rides the pool's block-finding luck (moderate variance, tightens over long horizons). Solo means you only get paid when YOU find a block - huge variance for typical hardware. Affects only the variance band shown next to lifetime BTC; expected values are unchanged.">?</span>
-            </label>
+            <div class="field-label"><label for="payout-model">Payout model</label> <button type="button" class="hint-icon" data-tip="FPPS / PPS pays expected value of every share - pool absorbs all variance. PPLNS / TIDES (e.g. Ocean) is non-custodial - your payout rides the pool's block-finding luck (moderate variance, tightens over long horizons). Solo means you only get paid when YOU find a block - huge variance for typical hardware. Affects only the variance band shown next to lifetime BTC; expected values are unchanged.">?</button></div>
             <select class="field-input" id="payout-model">
               <option value="fpps">FPPS / PPS</option>
               <option value="tides">PPLNS / TIDES</option>
@@ -751,21 +758,19 @@
             </select>
           </div>
           <div class="field-group" id="field-pool-share-wrap" style="display:none">
-            <label class="field-label">Pool hashrate share
-              <span class="hint-icon" data-tip="The pool's share of total network hashrate. Drives how often the pool finds blocks, which sets the variance band. Default 1.5% is roughly Ocean's share; use the pool's published share if you know it.">?</span>
-            </label>
+            <div class="field-label"><label for="pool-network-share">Pool hashrate share</label> <button type="button" class="hint-icon" data-tip="The pool's share of total network hashrate. Drives how often the pool finds blocks, which sets the variance band. Default 1.5% is roughly Ocean's share; use the pool's published share if you know it.">?</button></div>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="pool-network-share" min="0.001" max="100" step="0.1" value="1.5">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Uptime</label>
+            <label class="field-label" for="uptime">Uptime</label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="uptime" min="0" max="100" step="0.1" value="98">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Maintenance overhead</label>
+            <label class="field-label" for="maintenance">Maintenance overhead</label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="maintenance" min="0" max="100" step="0.1" value="2">
             </div>
@@ -782,31 +787,31 @@
       <div class="section-body" id="network-body">
         <div class="field-grid">
           <div class="field-group">
-            <label class="field-label">Block reward</label>
+            <label class="field-label" for="block-reward">Block reward</label>
             <div class="field-suffix" data-suffix="BTC">
               <input type="number" class="field-input" id="block-reward" min="0" step="0.0001" value="3.125">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Time horizon</label>
+            <label class="field-label" for="horizon">Time horizon</label>
             <div class="field-suffix long" data-suffix="months">
               <input type="number" class="field-input" id="horizon" min="1" max="120" step="1" value="36">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Long-term diff growth</label>
+            <label class="field-label" for="diff-growth">Long-term diff growth</label>
             <div class="field-suffix long" data-suffix="%/yr">
               <input type="number" class="field-input" id="diff-growth" step="0.1" value="30">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">BTC price growth</label>
+            <label class="field-label" for="price-growth">BTC price growth</label>
             <div class="field-suffix long" data-suffix="%/yr">
               <input type="number" class="field-input" id="price-growth" step="1" value="35">
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Energy inflation <span class="hint-icon" data-tip="Annual % escalator applied to both your $/kWh rate and any $/kW/mo hosting rate, compounded monthly across the projection. Applied globally because most operators run a single utility or contract structure - if you have mixed contracts (e.g. fixed-rate solar vs grid PPI+1%), enter a blended estimate.">?</span></label>
+            <div class="field-label"><label for="energy-inflation">Energy inflation</label> <button type="button" class="hint-icon" data-tip="Annual % escalator applied to both your $/kWh rate and any $/kW/mo hosting rate, compounded monthly across the projection. Applied globally because most operators run a single utility or contract structure - if you have mixed contracts (e.g. fixed-rate solar vs grid PPI+1%), enter a blended estimate.">?</button></div>
             <div class="field-suffix long" data-suffix="%/yr">
               <input type="number" class="field-input" id="energy-inflation" step="0.1" value="0">
             </div>
@@ -815,25 +820,25 @@
         <button class="advanced-toggle" id="network-advanced-toggle" type="button">+ Show live values (auto-fetched)</button>
         <div class="field-grid advanced collapsed" id="network-advanced">
           <div class="field-group">
-            <label class="field-label">BTC price <span class="live-dot" id="dot-btc"></span></label>
+            <label class="field-label" for="btc-price">BTC price <span class="live-dot" id="dot-btc"></span></label>
             <div class="field-suffix" data-suffix="USD">
               <input type="number" class="field-input" id="btc-price" min="0" step="100">
             </div>
-            <div class="manual-note hidden" data-live-flag="_priceFromLive">manual <button type="button">Use live value</button></div>
+            <div class="manual-note hidden" data-live-flag="_priceFromLive">manual <button type="button" aria-label="Use live value for BTC price">Use live value</button></div>
           </div>
           <div class="field-group">
-            <label class="field-label">Network difficulty <span class="live-dot" id="dot-diff"></span></label>
+            <label class="field-label" for="difficulty">Network difficulty <span class="live-dot" id="dot-diff"></span></label>
             <div class="field-suffix" data-suffix="T">
               <input type="number" class="field-input" id="difficulty" min="0" step="0.01">
             </div>
-            <div class="manual-note hidden" data-live-flag="_diffFromLive">manual <button type="button">Use live value</button></div>
+            <div class="manual-note hidden" data-live-flag="_diffFromLive">manual <button type="button" aria-label="Use live value for network difficulty">Use live value</button></div>
           </div>
           <div class="field-group full">
-            <label class="field-label">Next adjustment <span class="live-dot" id="dot-adj"></span></label>
+            <label class="field-label" for="next-adj">Next adjustment <span class="live-dot" id="dot-adj"></span></label>
             <div class="field-suffix" data-suffix="%">
               <input type="number" class="field-input" id="next-adj" step="0.01" value="0">
             </div>
-            <div class="manual-note hidden" data-live-flag="_adjFromLive">manual <button type="button">Use live value</button></div>
+            <div class="manual-note hidden" data-live-flag="_adjFromLive">manual <button type="button" aria-label="Use live value for next adjustment">Use live value</button></div>
           </div>
         </div>
       </div>
@@ -920,7 +925,7 @@
 
 <!-- SETTINGS MODAL -->
 <div id="settings-modal" class="hidden">
-  <div class="settings-card">
+  <div class="settings-card" role="dialog" aria-modal="true" aria-label="Settings" tabindex="-1">
     <div class="settings-title">Settings</div>
 
     <div class="settings-section">
@@ -947,7 +952,7 @@
         <button class="settings-btn" id="settings-export-json" style="flex:1">Export JSON</button>
         <button class="settings-btn" id="settings-import-json" style="flex:1">Import JSON</button>
       </div>
-      <div class="settings-help">Export saves an unencrypted backup of all inputs, miners, CapEx items, and saved scenarios. Import replaces the current state.</div>
+      <div class="settings-help">Export saves an unencrypted backup of all inputs, miners, CapEx items, and saved scenarios. Import replaces the current state. Browsers can clear saved data, Safari for example after a week without a visit, so export a backup now and then.</div>
     </div>
 
     <hr class="settings-divider">
@@ -974,7 +979,7 @@
 
 <!-- ABOUT MODAL -->
 <div id="about-modal" class="hidden">
-  <div class="about-card">
+  <div class="about-card" role="dialog" aria-modal="true" aria-label="About HashPath" tabindex="-1">
     <div class="settings-title">About HashPath</div>
     <hr class="about-divider">
     <div>
@@ -1023,7 +1028,7 @@
 
 <!-- WHAT'S NEW MODAL -->
 <div id="whats-new-modal" class="hidden">
-  <div class="whats-new-card">
+  <div class="whats-new-card" role="dialog" aria-modal="true" aria-label="What's New" tabindex="-1">
     <div class="whats-new-title">What's New</div>
     <div class="whats-new-version" id="whats-new-version"></div>
     <hr class="about-divider">
@@ -1032,7 +1037,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 'use strict';
@@ -1103,9 +1108,15 @@ const NEXT_HALVING_BLOCK = 1050000;
 const POST_HALVING_REWARD = 1.5625;
 const FALLBACK_HALVING_DATE = new Date('2028-04-19T00:00:00Z');
 
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.1.0';
 const CHANGELOG_SEEN_KEY = 'hashpath-changelog-seen';
 const CHANGELOG = [
+  { version: '1.1.0', items: [
+    'The profit now shows which yearly price and difficulty growth it assumes, and Scenarios has a new "Flat price" preset',
+    'Removed a miner, cost or scenario by accident? Undo brings it back. HashPath also warns before unsaved changes are lost, or when another tab saved something else',
+    'Easier to read: larger and clearer small text, and hints that open with a tap. Everything now works with the keyboard only',
+    'Setups saved with the old monthly price growth keep their own number instead of 35% a year'
+  ]},
   { version: '1.0.2', items: [
     'Price, difficulty and next adjustment now say "manual" when they are not live, with a button to go back to the live value',
     'The installed app now opens without an internet connection',
@@ -1140,7 +1151,12 @@ const QUICK_SCENARIOS = {
   // BTC's lifetime CAGR is roughly 60% and no rolling 4-year window has been
   // negative. Scenarios are framed as plausible long-horizon CAGR bands rather
   // than 12-month stress tests, and difficulty is coupled positively to price
-  // (more miners come online when BTC rallies, fewer when it stalls).
+  // (more miners come online when BTC rallies, fewer when it stalls). Flat price
+  // keeps the Status Quo difficulty, so it shows what price growth alone adds.
+  'flat': {
+    name: 'Flat price',
+    overrides: { priceGrowthYr: 0, diffGrowthYr: 30 }
+  },
   'bear': {
     name: 'Bear',
     // Slow miner growth tracking modest BTC appreciation
@@ -1227,6 +1243,29 @@ function activeSite() {
 // ────────────────────────────────────────────────────────────────────────────
 
 let dirty = false;
+let savedRaw = null;   // what this tab last read from or wrote to storage
+let savedData = '';    // dataOf() at that moment
+
+// The part of a setup that counts as a change. Live values, folds and views don't.
+function dataOf(s) {
+  const network = { ...s.network };
+  for (const [flag, field] of [['_priceFromLive','btcPrice'], ['_diffFromLive','difficultyT'], ['_adjFromLive','nextAdjPct']]) {
+    if (network[flag] !== false) { delete network[flag]; delete network[field]; }
+  }
+  return JSON.stringify([s.miners, s.capexItems, s.sites, s.customPresets, s.ops, s.ownership, Object.entries(network).sort(), s.scenarios]);
+}
+
+function hasUnsavedData() { return dataOf(state) !== savedData; }
+
+// True when another tab saved other data since this tab last read or wrote it
+function otherTabSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw || raw === savedRaw) return false;
+    const other = dataOf(JSON.parse(raw));
+    return other !== savedData && other !== dataOf(state);
+  } catch (e) { return false; }
+}
 
 function persist() {
   try {
@@ -1255,7 +1294,10 @@ function persist() {
       },
       scenarios: state.scenarios
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+    const raw = JSON.stringify(snap);
+    localStorage.setItem(STORAGE_KEY, raw);
+    savedRaw = raw;
+    savedData = dataOf(state);
     return true;
   } catch (e) { return false; }
 }
@@ -1354,7 +1396,7 @@ function applySnapshotData(snap) {
   state.network = {
     btcPrice: 95000, difficultyT: 109.78, blockReward: 3.125, nextAdjPct: 0,
     diffGrowthYrPct: 30, priceGrowthYrPct: 35, energyInflationYrPct: 0, horizonMonths: 36,
-    ...(snap.network || {})
+    ...(m.network || {})
   };
   if (snap.ui) {
     if (snap.ui.theme) state.ui.theme = snap.ui.theme;
@@ -1388,6 +1430,7 @@ function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return false;
+    savedRaw = raw;
     const snap = JSON.parse(raw);
     applySnapshotData(snap);
     return true;
@@ -1419,8 +1462,38 @@ function showToast(msg, kind='') {
   const t = $('#toast');
   t.textContent = msg;
   t.className = 'toast show ' + kind;
+  undoLast = null;
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { t.className = 'toast ' + kind; }, 1800);
+  showToast._t = setTimeout(() => { t.className = 'toast ' + kind; }, kind === 'error' ? 5000 : 1800);
+}
+
+let undoLast = null;   // puts the last removed item back while its message is visible
+
+function showUndo(msg, undo) {
+  showToast(msg, 'undo');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Undo';
+  btn.title = 'Ctrl+Z';
+  btn.addEventListener('click', () => undoLast && undoLast());
+  $('#toast').appendChild(btn);
+  undoLast = () => { undo(); markDirty(); showToast('Restored', 'success'); };
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => {
+    undoLast = null;
+    btn.remove();
+    $('#toast').className = 'toast undo';
+  }, 8000);
+}
+
+// Take the item with this id out of a list. Undo puts it back in the same place.
+function removeWithUndo(list, id, fallbackName, render) {
+  const i = state[list].findIndex(x => x.id === id);
+  if (i < 0) return;
+  const [gone] = state[list].splice(i, 1);
+  markDirty();
+  render();
+  showUndo('Removed ' + (gone.name || fallbackName), () => { state[list].splice(i, 0, gone); render(); });
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -1899,6 +1972,7 @@ function renderMinerList() {
   const mBody = $('#miners-body');
   if (mArrow) mArrow.classList.toggle('open', !!state.ui.minersExpanded);
   if (mBody) mBody.classList.toggle('open', !!state.ui.minersExpanded);
+  syncExpanded();
   if (minersOnSite.length === 0) {
     list.innerHTML = '<div class="empty-miners">No miners yet - add a preset or custom rig below</div>';
     return;
@@ -1914,43 +1988,43 @@ function renderMinerList() {
     const eff = (m.hashrate > 0) ? (m.watts / m.hashrate).toFixed(1) : '—';
     row.innerHTML = `
       <div class="miner-summary" data-id="${m.id}">
-        <span class="miner-expand ${expanded?'open':''}">▶</span>
+        <button type="button" class="miner-expand ${expanded?'open':''}" aria-expanded="${expanded}" aria-label="Details of ${escapeAttr(m.name || 'Custom miner')}">▶</button>
         <div class="miner-name-line">
           <div class="miner-name">${escapeHtml(m.name || 'Custom miner')}</div>
           <div class="miner-meta">${fmtNum(totalHash, 1)} TH/s · ${fmtNum(totalW/1000, 2)} kW · ${eff} J/TH</div>
         </div>
         <div class="miner-units">×${m.units||0}</div>
         <div class="miner-cost">${fmtUSD(totalCost)}</div>
-        <button class="miner-delete" data-del="${m.id}" title="Remove">✕</button>
+        <button class="miner-delete" data-del="${m.id}" title="Remove" aria-label="Remove ${escapeAttr(m.name || 'Custom miner')}">✕</button>
       </div>
       <div class="miner-detail ${expanded?'open':''}">
         <div class="miner-fields">
           <div class="field-group full">
-            <label class="field-label">Name / model</label>
+            <label class="field-label" for="name-${m.id}">Name / model</label>
             <div class="name-row">
-              <input class="field-input" type="text" data-field="name" data-id="${m.id}" value="${escapeAttr(m.name || '')}">
+              <input class="field-input" type="text" id="name-${m.id}" data-field="name" data-id="${m.id}" value="${escapeAttr(m.name || '')}">
               <button class="save-preset-btn" data-save-preset="${m.id}" title="Save these specs as a reusable preset">&#9733; Save as preset</button>
             </div>
           </div>
           <div class="field-group">
-            <label class="field-label">Units</label>
-            <input class="field-input" type="number" min="0" step="1" data-field="units" data-id="${m.id}" value="${m.units || 0}">
+            <label class="field-label" for="units-${m.id}">Units</label>
+            <input class="field-input" type="number" min="0" step="1" id="units-${m.id}" data-field="units" data-id="${m.id}" value="${m.units || 0}">
           </div>
           <div class="field-group">
-            <label class="field-label">Cost / unit</label>
-            <div class="field-suffix" data-suffix="USD"><input class="field-input" type="number" min="0" step="50" data-field="cost" data-id="${m.id}" value="${m.cost || 0}"></div>
+            <label class="field-label" for="cost-${m.id}">Cost / unit</label>
+            <div class="field-suffix" data-suffix="USD"><input class="field-input" type="number" min="0" step="50" id="cost-${m.id}" data-field="cost" data-id="${m.id}" value="${m.cost || 0}"></div>
           </div>
           <div class="field-group">
-            <label class="field-label">Hashrate</label>
-            <div class="field-suffix" data-suffix="TH/s"><input class="field-input" type="number" min="0" step="1" data-field="hashrate" data-id="${m.id}" value="${m.hashrate || 0}"></div>
+            <label class="field-label" for="hashrate-${m.id}">Hashrate</label>
+            <div class="field-suffix" data-suffix="TH/s"><input class="field-input" type="number" min="0" step="1" id="hashrate-${m.id}" data-field="hashrate" data-id="${m.id}" value="${m.hashrate || 0}"></div>
           </div>
           <div class="field-group">
-            <label class="field-label">Power draw</label>
-            <div class="field-suffix" data-suffix="W"><input class="field-input" type="number" min="0" step="10" data-field="watts" data-id="${m.id}" value="${m.watts || 0}"></div>
+            <label class="field-label" for="watts-${m.id}">Power draw</label>
+            <div class="field-suffix" data-suffix="W"><input class="field-input" type="number" min="0" step="10" id="watts-${m.id}" data-field="watts" data-id="${m.id}" value="${m.watts || 0}"></div>
           </div>
           <div class="field-group">
-            <label class="field-label">Efficiency</label>
-            <div class="field-suffix long" data-suffix="J/TH"><input class="field-input" type="number" value="${eff}" disabled></div>
+            <label class="field-label" for="eff-${m.id}">Efficiency</label>
+            <div class="field-suffix long" data-suffix="J/TH"><input class="field-input" type="number" id="eff-${m.id}" value="${eff}" disabled></div>
           </div>
         </div>
       </div>
@@ -1971,12 +2045,7 @@ function renderMinerList() {
   list.querySelectorAll('[data-del]').forEach(b => {
     b.addEventListener('click', (e) => {
       e.stopPropagation();
-      const id = b.dataset.del;
-      state.miners = state.miners.filter(m => m.id !== id);
-      delete state.ui.expandedMiners[id];
-      markDirty();
-      renderMinerList();
-      recalcAndRender();
+      removeWithUndo('miners', b.dataset.del, 'miner', () => { renderMinerList(); recalcAndRender(); });
     });
   });
   list.querySelectorAll('[data-save-preset]').forEach(b => {
@@ -2096,6 +2165,7 @@ function renderResults(p) {
     $('#kpi-net-label').textContent = mode === 'hodl' ? 'Net Profit @ Horizon' : 'Net Profit (Lifetime)';
     setKpi('kpi-net', '—');
     setKpiSub('kpi-net-sub', 'Add at least one miner to start');
+    setKpiSub('kpi-net-assume', '');
     setKpi('kpi-breakeven', '—');
     setKpiSub('kpi-breakeven-sub', '');
     setKpi('kpi-roi', '—');
@@ -2150,6 +2220,11 @@ function renderResults(p) {
   const hodlNetHigh = (stashAtHorizon - totalFees) * ratioHigh - totalPower - sharedCapex;
   const showVarianceRow = varianceMode !== 'fpps' && lifetimeBtc > 0 && (lifetimeBtcHigh - lifetimeBtcLow) > 0;
   const showVarianceKpi = showVarianceRow && !!state.ui.showVariance;
+
+  const priceGr = Math.round((+state.network.priceGrowthYrPct || 0) * 10) / 10;
+  const diffGr = Math.round((+state.network.diffGrowthYrPct || 0) * 10) / 10;
+  setKpiSub('kpi-net-assume', 'Assumes ' + (priceGr === 0 ? 'a flat BTC price' : 'BTC price ' + (priceGr > 0 ? '+' : '') + priceGr + '% a year')
+    + ', difficulty ' + (diffGr >= 0 ? '+' : '') + diffGr + '% a year');
 
   // Net (primary tile) - active strategy drives label, value, and sub
   if (mode === 'hodl') {
@@ -2220,7 +2295,7 @@ function renderResults(p) {
   }
 
   const tbody = $('#results-tbody');
-  const tip = (s) => `<span class="hint-icon" data-tip="${s.replace(/"/g, '&quot;')}">?</span>`;
+  const tip = (s) => `<button type="button" class="hint-icon" data-tip="${escapeAttr(s)}" aria-label="${escapeAttr(s)}">?</button>`;
   const grossRevTip = `BTC mined × BTC price, summed month by month. Each month's BTC is valued at that month's price (not the ending price). Avg realized: ${fmtUSD(avgRealizedPrice)}/BTC.`;
   const netTip = `Sell: realized cash flow if you sell each month\'s BTC at that month\'s price. HODL: wealth at horizon if you keep every BTC and mark to the month-${p.horizon} price (${fmtUSD(endingPrice)}). Both subtract upfront CapEx.`;
   tbody.innerHTML = `
@@ -2309,8 +2384,8 @@ function commonChartOpts() {
       }
     },
     scales: {
-      x: { ticks: { color: c.textDim, font:{ family:'DM Mono', size:11 } }, grid: { color: c.border } },
-      y: { ticks: { color: c.textDim, font:{ family:'DM Mono', size:11 }, callback: (v) => fmtUSD(v, { compact:true }) }, grid: { color: c.border } }
+      x: { ticks: { color: c.textDim, font:{ family:'DM Mono', size:12 } }, grid: { color: c.border } },
+      y: { ticks: { color: c.textDim, font:{ family:'DM Mono', size:12 }, callback: (v) => fmtUSD(v, { compact:true }) }, grid: { color: c.border } }
     }
   };
 }
@@ -2525,7 +2600,7 @@ function renderDiffHistoryChart(p) {
     x: {
       ticks: {
         color: c.textDim,
-        font: { family:'DM Mono', size: 11 },
+        font: { family:'DM Mono', size: 12 },
         autoSkip: true,
         maxTicksLimit: 12
       },
@@ -2535,7 +2610,7 @@ function renderDiffHistoryChart(p) {
       type: 'logarithmic',
       ticks: {
         color: c.textDim,
-        font: { family:'DM Mono', size: 11 },
+        font: { family:'DM Mono', size: 12 },
         callback: (v) => v >= 1 ? v.toFixed(0) + 'T' : v.toFixed(2) + 'T'
       },
       grid: { color: c.border }
@@ -2732,7 +2807,7 @@ function renderScenarios() {
       const cls = r.isCurrent ? 'scen-current' : '';
       const beTxt = r.breakeven != null ? r.breakeven + ' mo' : 'Never';
       const actions = r.isCurrent ? '' :
-        `<button class="scen-load" data-load="${r.id}">Load</button> <button class="scen-delete" data-del="${r.id}" title="Delete">✕</button>`;
+        `<button class="scen-load" data-load="${r.id}" aria-label="Load ${escapeAttr(r.name)}">Load</button> <button class="scen-delete" data-del="${r.id}" title="Delete" aria-label="Delete ${escapeAttr(r.name)}">✕</button>`;
       const params = r.isCurrent ? currentParams : summarizeSnapshot(state.scenarios.find(s => s.id === r.id).snapshot);
       html += `
         <tr class="${cls}">
@@ -2748,11 +2823,7 @@ function renderScenarios() {
 
     content.querySelectorAll('[data-del]').forEach(b => {
       b.addEventListener('click', () => {
-        const id = b.dataset.del;
-        state.scenarios = state.scenarios.filter(s => s.id !== id);
-        markDirty();
-        renderScenarios();
-        showToast('Scenario removed');
+        removeWithUndo('scenarios', b.dataset.del, 'scenario', renderScenarios);
       });
     });
     content.querySelectorAll('[data-load]').forEach(b => {
@@ -2799,7 +2870,7 @@ function showSaveScenarioPrompt() {
   const def = 'Scenario ' + (state.scenarios.length + 1);
   wrap.innerHTML = `
     <div class="name-prompt-row">
-      <input type="text" id="scenario-name-input" placeholder="Scenario name" value="${escapeAttr(def)}">
+      <input type="text" id="scenario-name-input" aria-label="Scenario name" placeholder="Scenario name" value="${escapeAttr(def)}">
       <button class="save" id="scenario-name-save">Save</button>
       <button class="cancel" id="scenario-name-cancel">Cancel</button>
     </div>
@@ -2811,12 +2882,13 @@ function showSaveScenarioPrompt() {
     state.scenarios.push({ id: 'sc-' + Math.random().toString(36).slice(2,9), name, snapshot: snapshotState() });
     markDirty();
     wrap.innerHTML = '';
+    $('#save-scenario-btn').focus();
     renderScenarios();
     showToast('Scenario saved', 'success');
   });
-  $('#scenario-name-cancel').addEventListener('click', () => { wrap.innerHTML = ''; });
+  $('#scenario-name-cancel').addEventListener('click', () => { wrap.innerHTML = ''; $('#save-scenario-btn').focus(); });
   inp.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') $('#scenario-name-save').click();
+    if (e.key === 'Enter') { e.preventDefault(); $('#scenario-name-save').click(); }
     if (e.key === 'Escape') $('#scenario-name-cancel').click();
   });
 }
@@ -2880,7 +2952,7 @@ function syncInputsFromState() {
   $('#block-reward').value = state.network.blockReward;
   $('#next-adj').value = +(+state.network.nextAdjPct).toFixed(2);
   $('#diff-growth').value = state.network.diffGrowthYrPct;
-  $('#price-growth').value = state.network.priceGrowthYrPct;
+  $('#price-growth').value = +(+state.network.priceGrowthYrPct).toFixed(2);
   $('#energy-inflation').value = state.network.energyInflationYrPct;
   $('#horizon').value = state.network.horizonMonths;
   $('#ownership-share').value = state.ownership.sharePct;
@@ -2891,6 +2963,12 @@ function syncInputsFromState() {
 function syncPayoutModelUI() {
   const wrap = $('#field-pool-share-wrap');
   if (wrap) wrap.style.display = state.ops.payoutModel === 'tides' ? '' : 'none';
+}
+
+function syncExpanded() {
+  for (const n of ['detail', 'inputs', 'miners', 'capex']) {
+    $('#' + n + '-header').setAttribute('aria-expanded', $('#' + n + '-arrow').classList.contains('open'));
+  }
 }
 
 function syncCollapsibleSections() {
@@ -2907,6 +2985,7 @@ function syncCollapsibleSections() {
   const inputsBody = $('#inputs-body');
   if (inputsArrow) inputsArrow.classList.toggle('open', inputsOpen);
   if (inputsBody) inputsBody.classList.toggle('collapsed', !inputsOpen);
+  syncExpanded();
 }
 
 function syncPowerModeUI() {
@@ -2935,6 +3014,7 @@ function renderCapexList() {
 
   arrow.classList.toggle('open', !!state.ui.capexExpanded);
   body.classList.toggle('open', !!state.ui.capexExpanded);
+  syncExpanded();
 
   if (itemsOnSite.length === 0) {
     list.innerHTML = '<div class="capex-empty">No CapEx items yet</div>';
@@ -2944,9 +3024,9 @@ function renderCapexList() {
       const row = document.createElement('div');
       row.className = 'capex-row';
       row.innerHTML = `
-        <input type="text" class="field-input" data-cx-field="name" data-cx-id="${it.id}" placeholder="Name (e.g. Rack)" value="${escapeAttr(it.name || '')}">
-        <div class="field-suffix" data-suffix="USD"><input type="number" class="field-input capex-amount" min="0" step="50" data-cx-field="amount" data-cx-id="${it.id}" value="${it.amount || 0}"></div>
-        <button class="capex-delete" data-cx-del="${it.id}" title="Remove">✕</button>
+        <input type="text" class="field-input" data-cx-field="name" data-cx-id="${it.id}" aria-label="Cost name" placeholder="Name (e.g. Rack)" value="${escapeAttr(it.name || '')}">
+        <div class="field-suffix" data-suffix="USD"><input type="number" class="field-input capex-amount" min="0" step="50" data-cx-field="amount" data-cx-id="${it.id}" aria-label="Amount for ${escapeAttr(it.name || 'cost')}" value="${it.amount || 0}"></div>
+        <button class="capex-delete" data-cx-del="${it.id}" title="Remove" aria-label="Remove ${escapeAttr(it.name || 'cost')}">✕</button>
       `;
       list.appendChild(row);
     }
@@ -2969,11 +3049,7 @@ function renderCapexList() {
     });
     list.querySelectorAll('[data-cx-del]').forEach(b => {
       b.addEventListener('click', () => {
-        const id = b.dataset.cxDel;
-        state.capexItems = state.capexItems.filter(x => x.id !== id);
-        markDirty();
-        renderCapexList();
-        recalcAndRender();
+        removeWithUndo('capexItems', b.dataset.cxDel, 'cost', () => { renderCapexList(); recalcAndRender(); });
       });
     });
   }
@@ -2983,15 +3059,26 @@ function renderCapexList() {
 // Modals (Settings + About)
 // ────────────────────────────────────────────────────────────────────────────
 
+// Keep the keyboard inside an open window and give the focus back when it closes
+let focusBeforeModal = null;
+function setModal(sel, open) {
+  const modal = $(sel);
+  if (open) focusBeforeModal = document.activeElement;
+  modal.classList.toggle('hidden', !open);
+  for (const el of document.body.children) el.inert = open && el !== modal && el.id !== 'toast';
+  if (open) modal.firstElementChild.focus();
+  else if (focusBeforeModal) focusBeforeModal.focus();
+}
+
 function openSettings() {
-  $('#settings-modal').classList.remove('hidden');
+  setModal('#settings-modal', true);
   syncSettingsUI();
   syncInstallButton();
 }
-function closeSettings() { $('#settings-modal').classList.add('hidden'); }
-function openAbout() { $('#about-modal').classList.remove('hidden'); }
+function closeSettings() { setModal('#settings-modal', false); }
+function openAbout() { setModal('#about-modal', true); }
 function closeAbout() {
-  $('#about-modal').classList.add('hidden');
+  setModal('#about-modal', false);
   const ln = document.getElementById('ln-panel');
   if (ln) ln.style.display = 'none';
 }
@@ -3002,18 +3089,26 @@ function checkWhatsNew() {
   if (!entry) return;
   $('#whats-new-version').textContent = 'v' + entry.version;
   $('#whats-new-list').innerHTML = entry.items.map(it => '<li>' + it + '</li>').join('');
-  $('#whats-new-modal').classList.remove('hidden');
+  setModal('#whats-new-modal', true);
 }
 function dismissWhatsNew() {
-  $('#whats-new-modal').classList.add('hidden');
+  setModal('#whats-new-modal', false);
   try { localStorage.setItem(CHANGELOG_SEEN_KEY, APP_VERSION); } catch (e) {}
 }
 
 const LN_ADDR = 'peerloomllc@strike.me';
 function isMobile() { return navigator.maxTouchPoints > 0 && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent); }
 
+// A mail or Lightning link opens another app and this page stays, so don't ask about unsaved changes
+let openingApp = false;
+function openOtherApp(url) {
+  openingApp = true;
+  setTimeout(() => { openingApp = false; }, 1000);
+  window.location.href = url;
+}
+
 function handleDonateBtc() {
-  if (isMobile()) { window.location.href = 'lightning:' + LN_ADDR; return; }
+  if (isMobile()) { openOtherApp('lightning:' + LN_ADDR); return; }
   const panel = document.getElementById('ln-panel');
   if (panel.style.display !== 'none') { panel.style.display = 'none'; return; }
   const canvas = document.createElement('canvas');
@@ -3033,7 +3128,8 @@ function handleDonateBtc() {
   canvas.className = 'ln-qr';
   panel.innerHTML = '';
   panel.appendChild(canvas);
-  const addr = document.createElement('div');
+  const addr = document.createElement('button');
+  addr.type = 'button';
   addr.className = 'ln-addr';
   addr.textContent = LN_ADDR;
   addr.title = 'Click to copy';
@@ -3102,22 +3198,31 @@ function exportJSON() {
   showToast('JSON exported', 'success');
 }
 
+// Show a newly loaded setup everywhere
+function renderAll() {
+  document.documentElement.setAttribute('data-theme', state.ui.theme);
+  syncInputsFromState();
+  renderSiteSwitcher();
+  renderResultsSiteSelector();
+  refreshPresetDropdown();
+  renderMinerList();
+  renderCapexList();
+  recalcAndRender();
+}
+
 function handleJsonImport(file) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const snap = JSON.parse(reader.result);
+      if (!snap || !Array.isArray(snap.miners)) {
+        showToast('This is not a HashPath file. Nothing was changed.', 'error');
+        return;
+      }
       if (!confirm('Import will replace ALL current data (miners, CapEx, scenarios, settings). Continue?')) return;
       applySnapshotData(snap);
-      document.documentElement.setAttribute('data-theme', state.ui.theme);
-      syncInputsFromState();
-      renderSiteSwitcher();
-      renderResultsSiteSelector();
-      refreshPresetDropdown();
-      renderMinerList();
-      renderCapexList();
-      recalcAndRender();
+      renderAll();
       persist();
       clearDirty();
       closeSettings();
@@ -3175,10 +3280,20 @@ function clearAllData() {
 // Save button
 // ────────────────────────────────────────────────────────────────────────────
 
+// Ask the browser once per visit not to clear saved setups by itself
+let askedToKeep = false;
+function askToKeepData() {
+  if (askedToKeep) return;
+  askedToKeep = true;
+  navigator.storage?.persisted?.().then(kept => kept || navigator.storage.persist()).catch(() => {});
+}
+
 function saveNow() {
+  if (otherTabSaved() && !confirm('Another tab saved a different setup in the meantime.\n\nOK replaces it with the setup in this tab. Cancel keeps it and saves nothing. To keep both, press Cancel and export this one in Settings first.')) return;
   const ok = persist();
   if (ok) {
     clearDirty();
+    askToKeepData();
     showToast('Saved', 'success');
   } else {
     showToast('Save failed (storage unavailable)', 'error');
@@ -3354,10 +3469,12 @@ function bindInputs() {
   // Add Miner trigger (reveals preset dropdown + Custom button)
   $('#add-miner-trigger').addEventListener('click', () => {
     $('#add-miner-row').classList.add('expanded');
+    $('#preset-select').focus();
   });
   $('#cancel-add-miner').addEventListener('click', () => {
     $('#add-miner-row').classList.remove('expanded');
     $('#preset-select').value = '';
+    $('#add-miner-trigger').focus();
   });
 
   // Preset select
@@ -3379,6 +3496,7 @@ function bindInputs() {
     recalcAndRender();
     sel.value = '';
     $('#add-miner-row').classList.remove('expanded');
+    $('#add-miner-trigger').focus();
   });
 
   // Add custom
@@ -3390,6 +3508,7 @@ function bindInputs() {
     renderMinerList();
     recalcAndRender();
     $('#add-miner-row').classList.remove('expanded');
+    $('#add-miner-trigger').focus();
   });
 
   // Tab nav
@@ -3402,6 +3521,7 @@ function bindInputs() {
     state.ui.minersExpanded = !state.ui.minersExpanded;
     $('#miners-arrow').classList.toggle('open', state.ui.minersExpanded);
     $('#miners-body').classList.toggle('open', state.ui.minersExpanded);
+    syncExpanded();
     markDirty();
   });
 
@@ -3410,6 +3530,7 @@ function bindInputs() {
     state.ui.capexExpanded = !state.ui.capexExpanded;
     $('#capex-arrow').classList.toggle('open', state.ui.capexExpanded);
     $('#capex-body').classList.toggle('open', state.ui.capexExpanded);
+    syncExpanded();
     markDirty();
   });
   $('#capex-add-btn').addEventListener('click', () => {
@@ -3450,6 +3571,7 @@ function bindInputs() {
   // About modal
   $('#about-close').addEventListener('click', closeAbout);
   $('#about-modal').addEventListener('click', (e) => { if (e.target.id === 'about-modal') closeAbout(); });
+  $('a[href^="mailto:"]').addEventListener('click', (e) => { e.preventDefault(); openOtherApp(e.currentTarget.href); });
   $('#donate-btc-link').addEventListener('click', (e) => { e.preventDefault(); handleDonateBtc(); });
 
   // What's New modal
@@ -3464,12 +3586,64 @@ function bindInputs() {
     else if (!$('#whats-new-modal').classList.contains('hidden')) dismissWhatsNew();
   });
 
-  // Ctrl/Cmd+S to save
+  // Ctrl/Cmd+S to save, Ctrl/Cmd+Z to undo a removal, Enter/Space on foldable headers
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 's') {
       e.preventDefault();
       saveNow();
     }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && undoLast && !e.target.matches('input')) {
+      e.preventDefault();
+      undoLast();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  // Lists are drawn again after a click. When the keyboard was used, focus the same kind of button in the same place.
+  document.addEventListener('click', (e) => {
+    const btn = e.detail === 0 && e.target.closest('button');
+    const box = btn && btn.parentElement.closest('[id]');
+    if (!box) return;
+    const same = () => [...box.querySelectorAll('button')].filter(b => b.classList[0] === btn.classList[0]);
+    const i = same().indexOf(btn);
+    setTimeout(() => {
+      if (btn.isConnected || document.activeElement !== document.body) return;
+      const now = same();
+      const next = now[Math.min(i, now.length - 1)];
+      if (next) next.focus();
+    });
+  }, true);
+
+  $$('.hint-icon').forEach(b => b.setAttribute('aria-label', b.dataset.tip));
+  // Shift a hint near the edge so it stays on the screen
+  const placeHint = (e) => {
+    const icon = e.target.closest?.('.hint-icon');
+    if (!icon) return;
+    const r = icon.getBoundingClientRect();
+    const width = parseFloat(getComputedStyle(icon, '::after').width) + 26;   // padding and border
+    const left = r.x + r.width / 2 - width / 2;
+    const inside = Math.max(12, Math.min(left, document.documentElement.clientWidth - 12 - width));
+    icon.style.setProperty('--shift', (inside - left) + 'px');
+  };
+  document.addEventListener('mouseover', placeHint);
+  document.addEventListener('focusin', placeHint);
+
+  window.addEventListener('beforeunload', (e) => {
+    if (openingApp || !hasUnsavedData()) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
+  // Another tab saved: take it over, unless this tab has changes of its own (then Save asks)
+  window.addEventListener('storage', (e) => {
+    if (e.key !== STORAGE_KEY || hasUnsavedData() || !otherTabSaved() || !load()) return;
+    savedData = dataOf(state);
+    renderAll();
+    clearDirty();
+    showToast('Updated with what you saved in another tab', 'success');
   });
 
   // Scenario controls
@@ -3499,7 +3673,7 @@ function renderSiteSwitcher() {
     chip.type = 'button';
     chip.className = 'site-chip' + (site.id === state.ui.activeSiteId ? ' active' : '');
     chip.textContent = site.name || 'Site';
-    chip.title = 'Click to switch · double-click to rename';
+    chip.title = 'Click to switch · double-click or F2 to rename';
     const id = site.id;
     chip.addEventListener('click', () => {
       if (state.ui.activeSiteId === id) return;
@@ -3514,6 +3688,9 @@ function renderSiteSwitcher() {
       e.preventDefault();
       startRenameSite(chip, id);
     });
+    chip.addEventListener('keydown', (e) => {
+      if (e.key === 'F2') startRenameSite(chip, id);
+    });
     chipBox.appendChild(chip);
   }
   const rmBtn = $('#site-remove-btn');
@@ -3526,6 +3703,7 @@ function startRenameSite(chipEl, siteId) {
   const input = document.createElement('input');
   input.type = 'text';
   input.className = 'site-chip-edit';
+  input.setAttribute('aria-label', 'Site name');
   input.value = site.name || '';
   input.style.width = Math.max(80, chipEl.offsetWidth) + 'px';
   let committed = false;
@@ -3543,8 +3721,10 @@ function startRenameSite(chipEl, siteId) {
     renderResultsSiteSelector();
   };
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
-    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    e.preventDefault();
+    finish(e.key === 'Enter');
+    $('#site-chips').children[state.sites.indexOf(site)].focus();
   });
   input.addEventListener('blur', () => finish(true));
   chipEl.replaceWith(input);
@@ -3668,6 +3848,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 (function boot() {
   const had = load();
   ensureSiteIntegrity();
+  savedData = dataOf(state);
   document.documentElement.setAttribute('data-theme', state.ui.theme);
   syncInputsFromState();
   bindInputs();
